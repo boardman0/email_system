@@ -1,0 +1,26 @@
+{
+  "model": {
+    "base_path": "../model"
+  },
+  "api": {
+    "keys": [
+      "email_service"
+    ],
+    "cors_origins": [
+      "*"
+    ]
+  },
+  "gradio": {
+    "queue": {
+      "enabled": true,
+      "concurrency": 1,
+      "max_size": 64
+    },
+    "basic_auth": {
+      "enabled": false,
+      "realm": "Log In",
+      "username": "admin",
+      "password_hash": "sha256$e1f34bc960f819a234df1241f28df6fcabccd43cd1a82dae7ac23da3d0b73fde"
+    }
+  }
+}

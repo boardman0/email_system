@@ -1,0 +1,23 @@
+[Unit]
+Description=email_system_api
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/admintest/email_system/code
+
+Environment="PATH=/home/admintest/email_system/py312_test/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+ExecStart=/home/admintest/email_system/py312_test/bin/python -m uvicorn gradio_api.app:app --host 0.0.0.0 --port 9000 --workers 1 --log-level info
+
+Restart=always
+RestartSec=5
+User=root
+Group=root
+UMask=0027
+LimitNOFILE=65535
+
+
+[Install]
+WantedBy=multi-user.target
